@@ -2,6 +2,8 @@
 
 **App:** https://morustree.github.io/phb-glycerol-simulator/
 
+---
+
 [English](#english) · [Português](#português)
 
 ---
