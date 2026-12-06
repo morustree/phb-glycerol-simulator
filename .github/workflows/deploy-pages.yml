@@ -19,12 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - run: npm ci
       - name: Test the model against the Scilab reference
-        run: bun run test
+        run: npm run test
       - name: Static build (SPA) for GitHub Pages
-        run: bun run build
+        run: npm run build
         env:
           GITHUB_PAGES: "true"
       - name: Prepare site
